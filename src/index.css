@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", serif;
+  --font-accent: "Poppins", sans-serif;
+  
+  --color-gold-50: #fbf7e7;
+  --color-gold-100: #f5ebc3;
+  --color-gold-200: #ead38c;
+  --color-gold-300: #deb555;
+  --color-gold-400: #d4af37; /* Royal Gold */
+  --color-gold-500: #b9932a;
+  --color-gold-600: #997420;
+  --color-gold-700: #795719;
+  --color-gold-800: #5d4114;
+  --color-gold-900: #493311;
+  --color-gold-950: #291c08;
+}
+
+/* Custom scrollbar and utilities */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  
+  ::selection {
+    background: var(--color-gold-400);
+    color: #0b0b0b;
+  }
+}
+
+@utility gold-gradient {
+  background: linear-gradient(135deg, #f5ebc3 0%, #d4af37 50%, #997420 100%);
+}
+
+@utility gold-text {
+  background: linear-gradient(135deg, #f5ebc3 0%, #d4af37 50%, #997420 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility gold-border {
+  border-image: linear-gradient(135deg, #f5ebc3, #d4af37, #997420) 1;
+}
+
+@utility bg-luxury-black {
+  background-color: #0b0b0b;
+}
+
+@utility bg-cream {
+  background-color: #FAF9F6;
+}
+
+/* Glassmorphism utility */
+@utility glassmorphism {
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+@utility glassmorphism-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* Custom glowing effects */
+@utility gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+@utility gold-glow-hover {
+  transition: all 0.3s ease;
+  &:hover {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  }
+}
+
+/* Floating particles animation */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, rgba(212, 175, 55, 0) 70%);
+  border-radius: 50%;
+  animation: float 8s infinite linear;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Krishna Jewellers Moga",
+  "description": "Crafting trust, elegance, and timeless Gold, Silver & custom-designed wedding jewellery since 1999 in Moga, Punjab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
